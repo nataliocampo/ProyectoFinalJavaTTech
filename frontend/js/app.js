@@ -21,16 +21,26 @@ function cargarCategorias() {
         .catch(error => console.error("Error al cargar categorías:", error));
 }
 
+function mostrarCamposClase() {
+    const clase = document.getElementById("clase").value;
+    document.getElementById("campos-indumentaria").classList.toggle("d-none", clase !== "indumentaria");
+    document.getElementById("campos-temporada").classList.toggle("d-none", clase !== "temporada");
+}
+
+function limpiarFormulario() {
+    document.getElementById("form-articulo").reset();
+    document.getElementById("idArticulo").value = "";
+    document.getElementById("clase").disabled = false;
+    mostrarCamposClase();
+}
+
+document.getElementById("clase").addEventListener("change", mostrarCamposClase);
+
 // Manejador del formulario
 document.getElementById("form-articulo").addEventListener("submit", guardarArticulo);
 
 // Botón para cancelar edición
-document.getElementById("cancelar").addEventListener("click", () => {
-    // Limpiar todos los campos del formulario
-    document.getElementById("form-articulo").reset();
-    // Borrar el ID oculto del formulario
-    document.getElementById("idArticulo").value = "";
-});
+document.getElementById("cancelar").addEventListener("click", limpiarFormulario);
 
 // === Listar todos los artículos ===
 function listarArticulos() {
@@ -45,10 +55,14 @@ function listarArticulos() {
                 // Insertamos columnas con los datos del artículo y botones de acción
                 fila.innerHTML = `
                     <td>${articulo.codigo}</td>
+                    <td>${articulo.clase === "indumentaria" ? "Indumentaria" : "Temporada"}</td>
                     <td>${articulo.tipo}</td>
                     <td>${articulo.modelo}</td>
                     <td>${articulo.categoria ? articulo.categoria.nombre : ""}</td>
-                    <td>${articulo.precio.toFixed(2)}</td>
+                    <td>$ ${articulo.precio.toFixed(2)}</td>
+                    <td>${articulo.clase === "indumentaria"
+                        ? `Talle ${articulo.talle} · ${articulo.material}`
+                        : articulo.tipoTemporada}</td>
                     <td>
                         <button class="btn btn-warning btn-sm" onclick="editarArticulo(${articulo.codigo})">Editar</button>
                         <button class="btn btn-danger btn-sm" onclick="eliminarArticulo(${articulo.codigo})">Eliminar</button>
@@ -66,6 +80,7 @@ function guardarArticulo(event) {
 
     // Obtenemos los valores de los campos del formulario
     const id = document.getElementById("idArticulo").value;
+    const clase = document.getElementById("clase").value;
     const tipo = document.getElementById("tipo").value.trim();
     const modelo = document.getElementById("modelo").value.trim();
     const codigoCategoria = document.getElementById("categoria").value;
@@ -78,7 +93,22 @@ function guardarArticulo(event) {
     }
 
     // Creamos un objeto artículo con los datos del formulario
-    const articulo = { tipo, modelo, precio, categoria: { codigo: codigoCategoria } };
+    const articulo = { clase, tipo, modelo, precio, categoria: { codigo: codigoCategoria } };
+
+    if (clase === "indumentaria") {
+        articulo.talle = document.getElementById("talle").value.trim();
+        articulo.material = document.getElementById("material").value.trim();
+        if (!articulo.talle || !articulo.material) {
+            alert("Complete el talle y el material.");
+            return;
+        }
+    } else {
+        articulo.tipoTemporada = document.getElementById("tipoTemporada").value.trim();
+        if (!articulo.tipoTemporada) {
+            alert("Complete la temporada.");
+            return;
+        }
+    }
     // Determinamos si es una edición (PUT) o creación (POST)
     const url = id ? `${API_URL}/${id}` : API_URL;
     const metodo = id ? "PUT" : "POST";
@@ -95,8 +125,7 @@ function guardarArticulo(event) {
     })
     .then(() => {
         // Limpiamos el formulario y recargamos la tabla
-        document.getElementById("form-articulo").reset();
-        document.getElementById("idArticulo").value = "";
+        limpiarFormulario();
         listarArticulos();
     })
     .catch(error => console.error("Error al guardar artículo:", error)); // Manejo de errores
@@ -114,6 +143,13 @@ function editarArticulo(id) {
             document.getElementById("modelo").value = articulo.modelo;
             document.getElementById("categoria").value = articulo.categoria ? articulo.categoria.codigo : "";
             document.getElementById("precio").value = articulo.precio;
+
+            document.getElementById("clase").value = articulo.clase;
+            document.getElementById("clase").disabled = true;
+            document.getElementById("talle").value = articulo.talle || "";
+            document.getElementById("material").value = articulo.material || "";
+            document.getElementById("tipoTemporada").value = articulo.tipoTemporada || "";
+            mostrarCamposClase();
         })
         .catch(error => console.error("Error al obtener artículo:", error)); // Manejo de errores
 }

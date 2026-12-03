@@ -1,3 +1,52 @@
 body {
     background-color: #f8f9fa;
 }
+
+.navbar-comodas {
+    background-color: #e9b7ca;
+}
+
+.navbar-comodas .logo {
+    height: 90px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.navbar-comodas .marca {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    color: #000;
+    letter-spacing: 2px;
+}
+
+.navbar-comodas .eslogan {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.navbar-comodas .telefono {
+    color: #000;
+    text-decoration: none;
+}
+
+.btn-rosa {
+    background-color: #e9b7ca;
+    border-color: #e9b7ca;
+    color: #000;
+}
+
+.btn-rosa:hover {
+    background-color: #dc9fb6;
+    border-color: #dc9fb6;
+    color: #000;
+}
+
+.encabezado-rosa th {
+    background-color: #e9b7ca;
+    color: #000;
+}
+
+.col-codigo {
+    width: 80px;
+}
