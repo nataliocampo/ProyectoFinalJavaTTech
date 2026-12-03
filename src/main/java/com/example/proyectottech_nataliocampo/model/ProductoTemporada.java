@@ -23,5 +23,6 @@ public class ProductoTemporada extends Producto{
     }
 
 
-    
+    public ProductoTemporada() {
+    }
 }

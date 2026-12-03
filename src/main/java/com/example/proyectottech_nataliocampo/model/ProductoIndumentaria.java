@@ -1,8 +1,6 @@
 package com.example.proyectottech_nataliocampo.model;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+
 @Entity
 
 public class ProductoIndumentaria extends Producto {
@@ -29,7 +27,8 @@ public class ProductoIndumentaria extends Producto {
     public void setMaterial(String material) {
         this.material = material;
     }
-
+    public ProductoIndumentaria() {
+    }
 
     public ProductoIndumentaria(String tipo, String modelo, double precio, String talle, String material, Categoria categoria) {
         super(tipo, modelo, precio, categoria);

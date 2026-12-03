@@ -1,28 +1,55 @@
 package com.example.proyectottech_nataliocampo.model;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
 @Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Producto {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer codigo;
     private String tipo;
     private String modelo;
     private double precio;
+
+    // Muchos productos pertenecen a una categoría
+    @ManyToOne
+    @JoinColumn(name = "categoria_codigo")
     private Categoria categoria;
 
-        public Producto(String tipo, String modelo, double precio, Categoria categoria) {
+    // Constructor vacío requerido por JPA
+    public Producto() {
+    }
+
+    public Producto(String tipo, String modelo, double precio, Categoria categoria) {
         this.tipo = tipo;
         this.modelo = modelo;
         this.precio = precio;
         this.categoria = categoria;
+    }
 
-     }
-     public Categoria getCategoria() {
+    public Integer getCodigo() {
+        return this.codigo;
+    }
+
+    public void setCodigo(Integer codigo) {
+        this.codigo = codigo;
+    }
+
+    public Categoria getCategoria() {
         return this.categoria;
-     }
-      public void setCategoria(Categoria categoria) {
-       this.categoria = categoria;
-     }
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 
     public String getTipo() {
         return this.tipo;
@@ -48,14 +75,12 @@ public class Producto {
         this.precio = precio;
     }
 
-
-
+    @Override
     public String toString() {
-        return  "tipo='" + tipo + '\'' +
+        return "Producto{codigo=" + codigo +
+                ", tipo='" + tipo + '\'' +
                 ", modelo='" + modelo + '\'' +
                 ", precio=" + precio +
-                  categoria +
-                '}';
+                ", categoria=" + categoria + '}';
     }
-
 }
