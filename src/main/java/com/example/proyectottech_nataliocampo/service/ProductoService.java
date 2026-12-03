@@ -45,7 +45,6 @@ public class ProductoService {
         if (!existente.getClass().equals(datos.getClass())) {
             throw new IllegalArgumentException("No se puede cambiar la clase de un producto existente");
         }
-        existente.setTipo(datos.getTipo());
         existente.setModelo(datos.getModelo());
         existente.setPrecio(datos.getPrecio());
         existente.setCategoria(obtenerCategoria(datos));
@@ -65,11 +64,13 @@ public class ProductoService {
         productoRepository.deleteById(codigo);
     }
 
-    // Todo producto debe pertenecer a una categoría existente
+    // La categoría se indica por nombre: si ya existe para ese tipo de producto se reutiliza, si no se crea
     private Categoria obtenerCategoria(Producto producto) {
-        if (producto.getCategoria() == null || producto.getCategoria().getCodigo() == null) {
+        Categoria datos = producto.getCategoria();
+        if (datos == null || datos.getNombre() == null || datos.getNombre().isBlank()) {
             throw new IllegalArgumentException("Debe indicar la categoría del producto");
         }
-        return categoriaService.buscarPorId(producto.getCategoria().getCodigo());
+        String clase = producto instanceof ProductoIndumentaria ? "indumentaria" : "temporada";
+        return categoriaService.buscarOCrear(datos.getNombre().trim(), clase);
     }
 }

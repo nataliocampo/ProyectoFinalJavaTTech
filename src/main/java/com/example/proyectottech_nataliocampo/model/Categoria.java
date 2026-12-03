@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 public class Categoria {
@@ -14,13 +15,25 @@ public class Categoria {
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
     private String descripcion;
+    @NotBlank(message = "La clase es obligatoria")
+    @Pattern(regexp = "indumentaria|temporada", message = "La clase debe ser indumentaria o temporada")
+    private String clase;
 
     public Categoria() {
     }
 
-    public Categoria(String nombre, String descripcion) {
+    public Categoria(String nombre, String descripcion, String clase) {
         this.nombre = nombre;
         this.descripcion = descripcion;
+        this.clase = clase;
+    }
+
+    public String getClase() {
+        return clase;
+    }
+
+    public void setClase(String clase) {
+        this.clase = clase;
     }
 
     public Integer getCodigo() {
@@ -53,6 +66,7 @@ public class Categoria {
                 "codigo=" + this.codigo +
                 ", nombre='" + this.nombre + '\'' +
                 ", descripcion='" + this.descripcion + '\'' +
+                ", clase='" + this.clase + '\'' +
                 '}';
     }
 }

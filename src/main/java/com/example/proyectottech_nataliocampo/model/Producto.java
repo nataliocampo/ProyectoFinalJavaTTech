@@ -25,10 +25,10 @@ public abstract class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer codigo;
-    @NotBlank(message = "El tipo es obligatorio")
-    private String tipo;
+
     @NotBlank(message = "El modelo es obligatorio")
     private String modelo;
+    
     @Positive(message = "El precio debe ser mayor a 0")
     private double precio;
 
@@ -39,8 +39,7 @@ public abstract class Producto {
     public Producto() {
     }
 
-    public Producto(String tipo, String modelo, double precio, Categoria categoria) {
-        this.tipo = tipo;
+    public Producto(String modelo, double precio, Categoria categoria) {
         this.modelo = modelo;
         this.precio = precio;
         this.categoria = categoria;
@@ -62,14 +61,6 @@ public abstract class Producto {
         this.categoria = categoria;
     }
 
-    public String getTipo() {
-        return this.tipo;
-    }
-
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
-
     public String getModelo() {
         return this.modelo;
     }
@@ -89,7 +80,6 @@ public abstract class Producto {
     @Override
     public String toString() {
         return "Producto{codigo=" + codigo +
-                ", tipo='" + tipo + '\'' +
                 ", modelo='" + modelo + '\'' +
                 ", precio=" + precio +
                 ", categoria=" + categoria + '}';

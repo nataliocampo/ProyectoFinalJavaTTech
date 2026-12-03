@@ -19,8 +19,8 @@ public class ProductoTemporada extends Producto{
         this.tipoTemporada = tipoTemporada;
     }
 
-    public ProductoTemporada(String tipo, String modelo, double precio, String tipoTemporada, Categoria categoria) {
-        super(tipo, modelo, precio, categoria);
+    public ProductoTemporada(String modelo, double precio, String tipoTemporada, Categoria categoria) {
+        super(modelo, precio, categoria);
         this.tipoTemporada = tipoTemporada;
     }
 

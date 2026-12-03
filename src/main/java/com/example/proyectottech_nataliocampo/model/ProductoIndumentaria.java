@@ -33,8 +33,8 @@ public class ProductoIndumentaria extends Producto {
     public ProductoIndumentaria() {
     }
 
-    public ProductoIndumentaria(String tipo, String modelo, double precio, String talle, String material, Categoria categoria) {
-        super(tipo, modelo, precio, categoria);
+    public ProductoIndumentaria(String modelo, double precio, String talle, String material, Categoria categoria) {
+        super(modelo, precio, categoria);
         this.talle = talle;
         this.material = material;
     }

@@ -44,7 +44,7 @@ public class ProductoController {
         return productoService.buscarPorId(codigo);
     }
 
-    // POST /api/productos: crea un producto; requiere tipo, modelo, precio y categoria.codigo
+    // POST /api/productos: crea un producto; requiere clase, modelo, precio y categoria.nombre (si la categoría no existe, se crea)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Producto crear(@Valid @RequestBody Producto producto) {

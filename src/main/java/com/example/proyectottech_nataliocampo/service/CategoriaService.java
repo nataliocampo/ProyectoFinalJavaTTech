@@ -32,4 +32,9 @@ public class CategoriaService {
         categoria.setCodigo(null);
         return categoriaRepository.save(categoria);
     }
+
+    public Categoria buscarOCrear(String nombre, String clase) {
+        return categoriaRepository.findByNombreIgnoreCaseAndClase(nombre, clase)
+                .orElseGet(() -> categoriaRepository.save(new Categoria(nombre, null, clase)));
+    }
 }
