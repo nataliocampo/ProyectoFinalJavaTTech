@@ -8,6 +8,8 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -15,16 +17,17 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer codigo;
+    @NotBlank(message = "El tipo es obligatorio")
     private String tipo;
+    @NotBlank(message = "El modelo es obligatorio")
     private String modelo;
+    @Positive(message = "El precio debe ser mayor a 0")
     private double precio;
 
-    // Muchos productos pertenecen a una categoría
     @ManyToOne
     @JoinColumn(name = "categoria_codigo")
     private Categoria categoria;
 
-    // Constructor vacío requerido por JPA
     public Producto() {
     }
 
