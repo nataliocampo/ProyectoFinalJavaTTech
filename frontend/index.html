@@ -7,11 +7,31 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<nav class="navbar navbar-comodas">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="img/logo.png" alt="Logo CÓ - MODAS" class="logo me-3">
+            <span class="marca">CÓ - MODAS</span>
+        </a>
+        <div class="text-end">
+            <div class="eslogan">TIENDA DE INDUMENTARIA</div>
+            <a class="telefono" href="tel:+5491178170449">+54 9 11 7817-0449</a>
+        </div>
+    </div>
+</nav>
+
 <div class="container mt-4">
     <h1 class="text-center mb-4">Gestión de Productos</h1>
 
     <form id="form-articulo" class="mb-4">
         <input type="hidden" id="idArticulo">
+        <div class="mb-3">
+            <label for="clase" class="form-label">Clase</label>
+            <select class="form-select" id="clase">
+                <option value="indumentaria">Indumentaria</option>
+                <option value="temporada">Temporada</option>
+            </select>
+        </div>
         <div class="mb-3">
             <label for="tipo" class="form-label">Tipo</label>
             <input type="text" class="form-control" id="tipo" required>
@@ -26,20 +46,41 @@
         </div>
         <div class="mb-3">
             <label for="precio" class="form-label">Precio</label>
-            <input type="number" class="form-control" id="precio" step="0.01" required>
+            <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="precio" step="0.01" required>
+            </div>
         </div>
-        <button type="submit" class="btn btn-primary">Guardar</button>
+        <div id="campos-indumentaria">
+            <div class="mb-3">
+                <label for="talle" class="form-label">Talle</label>
+                <input type="text" class="form-control" id="talle">
+            </div>
+            <div class="mb-3">
+                <label for="material" class="form-label">Material</label>
+                <input type="text" class="form-control" id="material">
+            </div>
+        </div>
+        <div id="campos-temporada" class="d-none">
+            <div class="mb-3">
+                <label for="tipoTemporada" class="form-label">Temporada</label>
+                <input type="text" class="form-control" id="tipoTemporada">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-rosa">Guardar</button>
         <button type="button" class="btn btn-secondary" id="cancelar">Cancelar</button>
     </form>
 
     <table class="table table-bordered table-hover">
-        <thead class="table-dark">
+        <thead class="encabezado-rosa">
             <tr>
-                <th>Código</th>
+                <th class="col-codigo">Código</th>
+                <th>Clase</th>
                 <th>Tipo</th>
                 <th>Modelo</th>
                 <th>Categoría</th>
                 <th>Precio</th>
+                <th>Detalle</th>
                 <th>Acciones</th>
             </tr>
         </thead>
