@@ -8,23 +8,33 @@ document.addEventListener("DOMContentLoaded", () => {
     cargarCategorias();
 });
 
-// === Cargar categorías en el select ===
+let categorias = [];
+
+// === Cargar categorías desde la API ===
 function cargarCategorias() {
     fetch(API_CATEGORIAS)
         .then(response => response.json())
-        .then(categorias => {
-            const select = document.getElementById("categoria");
-            select.innerHTML = categorias
-                .map(categoria => `<option value="${categoria.codigo}">${categoria.nombre}</option>`)
-                .join("");
+        .then(data => {
+            categorias = data;
+            mostrarSubcategorias();
         })
         .catch(error => console.error("Error al cargar categorías:", error));
+}
+
+// Sugiere las categorías ya cargadas para el tipo de producto elegido; se puede escribir una nueva
+function mostrarSubcategorias() {
+    const clase = document.getElementById("clase").value;
+    document.getElementById("lista-categorias").innerHTML = categorias
+        .filter(categoria => categoria.clase === clase)
+        .map(categoria => `<option value="${categoria.nombre}"></option>`)
+        .join("");
 }
 
 function mostrarCamposClase() {
     const clase = document.getElementById("clase").value;
     document.getElementById("campos-indumentaria").classList.toggle("d-none", clase !== "indumentaria");
     document.getElementById("campos-temporada").classList.toggle("d-none", clase !== "temporada");
+    mostrarSubcategorias();
 }
 
 function limpiarFormulario() {
@@ -56,9 +66,8 @@ function listarArticulos() {
                 fila.innerHTML = `
                     <td>${articulo.codigo}</td>
                     <td>${articulo.clase === "indumentaria" ? "Indumentaria" : "Temporada"}</td>
-                    <td>${articulo.tipo}</td>
-                    <td>${articulo.modelo}</td>
                     <td>${articulo.categoria ? articulo.categoria.nombre : ""}</td>
+                    <td>${articulo.modelo}</td>
                     <td>$ ${articulo.precio.toFixed(2)}</td>
                     <td>${articulo.clase === "indumentaria"
                         ? `Talle ${articulo.talle} · ${articulo.material}`
@@ -81,19 +90,18 @@ function guardarArticulo(event) {
     // Obtenemos los valores de los campos del formulario
     const id = document.getElementById("idArticulo").value;
     const clase = document.getElementById("clase").value;
-    const tipo = document.getElementById("tipo").value.trim();
     const modelo = document.getElementById("modelo").value.trim();
-    const codigoCategoria = document.getElementById("categoria").value;
+    const nombreCategoria = document.getElementById("categoria").value.trim();
     const precio = parseFloat(document.getElementById("precio").value);
 
     // Validación de campos
-    if (!tipo || !modelo || !codigoCategoria || isNaN(precio) || precio <= 0) {
+    if (!modelo || !nombreCategoria || isNaN(precio) || precio <= 0) {
         alert("Por favor complete correctamente los campos.");
         return;
     }
 
     // Creamos un objeto artículo con los datos del formulario
-    const articulo = { clase, tipo, modelo, precio, categoria: { codigo: codigoCategoria } };
+    const articulo = { clase, modelo, precio, categoria: { nombre: nombreCategoria } };
 
     if (clase === "indumentaria") {
         articulo.talle = document.getElementById("talle").value.trim();
@@ -124,9 +132,10 @@ function guardarArticulo(event) {
         return response.json();
     })
     .then(() => {
-        // Limpiamos el formulario y recargamos la tabla
+        // Limpiamos el formulario y recargamos la tabla y las categorías (por si se creó una nueva)
         limpiarFormulario();
         listarArticulos();
+        cargarCategorias();
     })
     .catch(error => console.error("Error al guardar artículo:", error)); // Manejo de errores
 }
@@ -139,9 +148,7 @@ function editarArticulo(id) {
         .then(articulo => {
             // Cargamos los datos del artículo en el formulario
             document.getElementById("idArticulo").value = articulo.codigo;
-            document.getElementById("tipo").value = articulo.tipo;
             document.getElementById("modelo").value = articulo.modelo;
-            document.getElementById("categoria").value = articulo.categoria ? articulo.categoria.codigo : "";
             document.getElementById("precio").value = articulo.precio;
 
             document.getElementById("clase").value = articulo.clase;
@@ -150,6 +157,7 @@ function editarArticulo(id) {
             document.getElementById("material").value = articulo.material || "";
             document.getElementById("tipoTemporada").value = articulo.tipoTemporada || "";
             mostrarCamposClase();
+            document.getElementById("categoria").value = articulo.categoria ? articulo.categoria.nombre : "";
         })
         .catch(error => console.error("Error al obtener artículo:", error)); // Manejo de errores
 }

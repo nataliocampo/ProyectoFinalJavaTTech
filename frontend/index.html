@@ -26,23 +26,20 @@
     <form id="form-articulo" class="mb-4">
         <input type="hidden" id="idArticulo">
         <div class="mb-3">
-            <label for="clase" class="form-label">Clase</label>
+            <label for="clase" class="form-label">Tipo de producto</label>
             <select class="form-select" id="clase">
                 <option value="indumentaria">Indumentaria</option>
                 <option value="temporada">Temporada</option>
             </select>
         </div>
         <div class="mb-3">
-            <label for="tipo" class="form-label">Tipo</label>
-            <input type="text" class="form-control" id="tipo" required>
+            <label for="categoria" class="form-label">Categoría</label>
+            <input type="text" class="form-control" id="categoria" list="lista-categorias" placeholder="Ej: Corpiño, Pollera, Vinchas" required>
+            <datalist id="lista-categorias"></datalist>
         </div>
         <div class="mb-3">
             <label for="modelo" class="form-label">Modelo</label>
             <input type="text" class="form-control" id="modelo" required>
-        </div>
-        <div class="mb-3">
-            <label for="categoria" class="form-label">Categoría</label>
-            <select class="form-select" id="categoria" required></select>
         </div>
         <div class="mb-3">
             <label for="precio" class="form-label">Precio</label>
@@ -75,10 +72,9 @@
         <thead class="encabezado-rosa">
             <tr>
                 <th class="col-codigo">Código</th>
-                <th>Clase</th>
-                <th>Tipo</th>
-                <th>Modelo</th>
+                <th>Tipo de producto</th>
                 <th>Categoría</th>
+                <th>Modelo</th>
                 <th>Precio</th>
                 <th>Detalle</th>
                 <th>Acciones</th>
