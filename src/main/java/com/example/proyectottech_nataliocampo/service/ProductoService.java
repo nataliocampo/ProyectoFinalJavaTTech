@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import com.example.proyectottech_nataliocampo.exception.RecursoNoEncontradoException;
 import com.example.proyectottech_nataliocampo.model.Categoria;
 import com.example.proyectottech_nataliocampo.model.Producto;
+import com.example.proyectottech_nataliocampo.model.ProductoIndumentaria;
+import com.example.proyectottech_nataliocampo.model.ProductoTemporada;
 import com.example.proyectottech_nataliocampo.repository.ProductoRepository;
 
 @Service
@@ -37,13 +39,24 @@ public class ProductoService {
         return productoRepository.save(producto);
     }
 
-    // Se modifica el producto existente para conservar su subtipo (Indumentaria o Temporada)
+    // Se modifica el producto existente; no se permite cambiar su clase (Indumentaria o Temporada)
     public Producto actualizar(Integer codigo, Producto datos) {
         Producto existente = buscarPorId(codigo);
+        if (!existente.getClass().equals(datos.getClass())) {
+            throw new IllegalArgumentException("No se puede cambiar la clase de un producto existente");
+        }
         existente.setTipo(datos.getTipo());
         existente.setModelo(datos.getModelo());
         existente.setPrecio(datos.getPrecio());
         existente.setCategoria(obtenerCategoria(datos));
+
+        if (existente instanceof ProductoIndumentaria indumentaria) {
+            ProductoIndumentaria nuevos = (ProductoIndumentaria) datos;
+            indumentaria.setTalle(nuevos.getTalle());
+            indumentaria.setMaterial(nuevos.getMaterial());
+        } else if (existente instanceof ProductoTemporada temporada) {
+            temporada.setTipoTemporada(((ProductoTemporada) datos).getTipoTemporada());
+        }
         return productoRepository.save(existente);
     }
 
