@@ -1,5 +1,8 @@
 package com.example.proyectottech_nataliocampo.model;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,7 +16,12 @@ import jakarta.validation.constraints.Positive;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public class Producto {
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "clase")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = ProductoIndumentaria.class, name = "indumentaria"),
+        @JsonSubTypes.Type(value = ProductoTemporada.class, name = "temporada")
+})
+public abstract class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer codigo;

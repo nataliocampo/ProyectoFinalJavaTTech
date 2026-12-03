@@ -1,12 +1,14 @@
 package com.example.proyectottech_nataliocampo.model;
 
 import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotBlank;
 
 
 @Entity
 public class ProductoTemporada extends Producto{
 
 
+    @NotBlank(message = "La temporada es obligatoria")
     private String tipoTemporada;
 
     public String getTipoTemporada() {

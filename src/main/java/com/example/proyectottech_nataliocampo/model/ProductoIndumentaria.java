@@ -1,11 +1,14 @@
 package com.example.proyectottech_nataliocampo.model;
 import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 
 public class ProductoIndumentaria extends Producto {
 
+    @NotBlank(message = "El talle es obligatorio")
     private String talle;
+    @NotBlank(message = "El material es obligatorio")
     private String material;
 
 
